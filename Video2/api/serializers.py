@@ -5,6 +5,7 @@ class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model=Product
         fields=(
+            'id',
             'name',
             'price',
             'stock',
@@ -19,16 +20,29 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+    product_name=serializers.CharField(source='product.name')
+    product_price=serializers.DecimalField(
+        max_digits=10,
+        decimal_places=3,
+        source='product.price'
+    )
     class Meta:
         model = OrderItem
-        field=(
-            'product',
-            'quantity'
+        fields=(
+            'product_name',
+            'product_price',
+            'quantity',
         )
 
 
 class OrderSerializer(serializers.ModelSerializer):
     items=OrderItemSerializer(many=True,read_only=True)
+    total_price=serializers.SerializerMethodField(method_name='total')
+
+    def total(self, obj):
+        order_items = obj.items.all()
+        return sum(order_item.item_subtotal for order_item in order_items)
+
     class Meta:
         model=Order
         fields=(
@@ -36,7 +50,8 @@ class OrderSerializer(serializers.ModelSerializer):
             'created_at',
             'user',
             'status',
-            'items'
+            'items',
+            'total_price'
         )
         
 
