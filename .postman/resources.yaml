@@ -1,0 +1,21 @@
+# Use this workspace to collaborate
+workspace:
+  id: a59bd863-d1a1-4d82-84a3-d2656bbaa3dd
+
+localResources:
+  specs:
+    - ../Video15/schema.yml
+    - ../Video16/schema.yml
+    - ../Video17/schema.yml
+    - ../Video18/schema.yml
+    - ../Video19/schema.yml
+    - ../Video20/schema.yml
+    - ../Video21/schema.yml
+    - ../Video22/schema.yml
+    - ../Video23/schema.yml
+    - ../Video24/schema.yml
+    - ../Video25/schema.yml
+    - ../Video26/schema.yml
+    - ../Video27/schema.yml
+    - ../Video28/schema.yml
+    - ../Video29/schema.yml
